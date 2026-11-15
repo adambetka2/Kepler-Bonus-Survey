@@ -12,7 +12,6 @@ The frozen discovery pipeline of the 406,547-source KBonus survey, completed on
   contamination gates and writes HELD, DISMISSED or BOI dispositions.
 - `photometry/` reads LC2 shards, rebuilds the corpus from MAST and builds the
   M- and K-dwarf selections.
-- `review/` is the offline BOI review application.
 - `catalogue/` adds derived annotations after a new vetting run completes.
 - `run.py` launches a stage with the shared modules on the path. `runtime.py`
   binds every run to one implementation hash and the CPU affinity.
