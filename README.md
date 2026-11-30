@@ -8,7 +8,7 @@ Write-up: [Finding and validating 10 new exoplanets in the Kepler Bonus archival
 
 KBonus ([Martínez-Palomera et al. 2023](https://arxiv.org/abs/2310.17733)) provides PSF photometry of 406,547 Gaia DR3 background sources that fell on the pixels Kepler downloaded around its targets in 2009–2013, most of them at G = 16–18.
 
-My first campaign (v1) searched all 406,547 sources. It produced 99,505 proposals, and 3,447 of them became Bonus Objects of Interest (BOIs). The second (v2) searched 57,889 M and K dwarfs in crowding-corrected SAP flux and produced 663 BOIs. A BOI should be counted as something a little below a DR25 planet candidate, while already being stronger than a TOI.
+My first campaign (v1) searched all 406,547 sources. Its deterministic search produced 989 Bonus Objects of Interest (BOIs), and its shallow detector, which I calibrated less well, 2,438 more that I mark as BOI*. The second (v2) searched 57,889 M and K dwarfs in crowding-corrected SAP flux and produced 663 BOIs. A BOI should be counted as something a little below a DR25 planet candidate, while already being stronger than a TOI. A BOI* is weaker: the shallow detector let through many false positives, but two of the validated planets come from it.
 
 I validated ten planets statistically with a Kepler adaptation of TRICERATOPS, six on their target star and four by multiplicity. Seven come from v1 and three from v2, and none matches a known planet, KOI, TCE or TOI.
 
@@ -41,7 +41,7 @@ KBonus extracts its light curves by linearized field deblending ([Hedges et al. 
 
 Two kinds of photometry matter here. PSF Flat, KBonus's flattened PSF light curve, exists for 250,923 sources. The stitched SAP flux exists for all of them, and 155,624 sources have SAP only, with a median G of 17.9 and a median of 4 quarters.
 
-I name candidates `BOI-<Gaia DR3 source_id>-<signal>`, following the KBonus team's nomenclature.
+I name candidates `BOI-<Gaia DR3 source_id>-<signal>`, following the KBonus team's nomenclature. A BOI* keeps the same identifier.
 
 ## Campaigns
 
@@ -52,9 +52,9 @@ I name candidates `BOI-<Gaia DR3 source_id>-<signal>`, following the KBonus team
 | Detector | event-seeded deterministic search in Rust (BLS-like periodic lane, single-event lane) plus a shallow BLS detector | shallow-BLS lineage with local-noise and coherence ranking | KeplerX Detector: TRASHDUMP's iterative matched-filter search, compiled |
 | Periods | 0.2 d to min(1,000 d, baseline/2); calibrated core 0.5–100 d | 0.5–30 d, plus a 30–100 d long-period band | 0.5–500 d, ≥ 3 transits, MES ≥ 7.1 |
 | Vetting | five ordered gates: shape, orbital, instrument, localization, contamination | the same gates | Vetter metrics, a scale-free vetting score, a binary gate and pixel-level localization (INCInERATOr) |
-| Outcome | 99,505 proposals: 60,858 held, 35,200 dismissed, 3,447 BOI (3,427 groups on 2,907 sources); main-transit lane 147 groups on 116 sources | 56,786 searched, 17,940 proposals, 663 BOIs on 473 sources | not started |
+| Outcome | 99,505 proposals: 60,858 held, 35,200 dismissed, 3,447 promoted. Deterministic search: 989 BOIs on 892 sources, 147 of them main-transit on 116 sources. Shallow detector alone: 2,438 BOIs* on 2,146 sources | 56,786 searched, 17,940 proposals, 663 BOIs on 473 sources | not started |
 
-Before launching v1 I froze its configuration and code and bound them by hash. [`results/kbonus-20261010/`](results/kbonus-20261010/) records the outcome of every proposal, with its stage and reason, and the 125 BOIs of my October 2026 report are a selection from these.
+Before launching v1 I froze its configuration and code and bound them by hash. [`results/kbonus-20261010/`](results/kbonus-20261010/) records the outcome of every proposal, with its stage and reason. My October 2026 report is a selection of 125 of them: 118 BOIs and 7 BOIs*.
 
 In v2 I first searched the 51,650 hosts on which a 1,000 ppm transit can reach white-noise S/N 7.1, then the remaining 6,239 in a separate run.
 
@@ -84,8 +84,8 @@ Protocol: [`docs/post-boi-protocol.md`](docs/post-boi-protocol.md). Records: [`d
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- | --- |
 | KIC 8745833 b | 2127186564572468352 | 4.566 | 4.97 | 0.455% | 2.7e-50% | V1 | on target | v1 |
 | KIC 8878385 b | 2127169041106093184 | 5.905 | 3.45 | 0.276% | 5e-23% | V3 | on target | v1 |
-| KIC 10528996 c | 2127936912539397632 | 8.556 | 2.05 | 0.574% | 7e-9% | V3 | on target | v1 (shallow lane) |
-| KIC 10528996 b | 2127936912539397632 | 13.745 | 2.84 | 0.659% | 9e-99% | V3 | on target | v1 (shallow lane) |
+| KIC 10528996 c | 2127936912539397632 | 8.556 | 2.05 | 0.574% | 7e-9% | V3 | on target | v1 (BOI*) |
+| KIC 10528996 b | 2127936912539397632 | 13.745 | 2.84 | 0.659% | 9e-99% | V3 | on target | v1 (BOI*) |
 | KIC 6699887 b | 2077554781499350144 | 15.114 | 2.66 | 0.696% | 0.036% | V1 | on target | v1 |
 | KIC 4829494 b | 2101047904706267264 | 16.11 | 7.51 | 1.333% | 0.093% | V1 | on target | v1 |
 | KIC 6699887, 47.69 d | 2077554781499350144 | 47.69 | 2.5 | 2.12% → 0.39% | 3e-11% | V3 | multiplicity | v1 |
@@ -172,7 +172,7 @@ The GPU screen uses Metal on Apple silicon; set `KEPLERX_GPU=0` to run on the CP
 ## Limitations
 
 - I have not measured completeness or reliability for v1 and v2, and the KeplerX numbers come from development data until I run the holdout.
-- The shallow detector found 2,449 of the v1 BOI proposals and KIC 10528996 b and c, but it has no controls.
+- The v1 shallow detector has no controls, and many of its 2,438 BOIs* are false positives. KIC 10528996 b and c come from it.
 - The validations depend on the TRICERATOPS scenario set and on the stellar parameters. I have not estimated the global planet/non-planet probability or the instrumental false-alarm probability.
 - I have not yet determined which star in the aperture hosts the four planets I validated by multiplicity.
 
