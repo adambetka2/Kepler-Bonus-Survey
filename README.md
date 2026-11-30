@@ -1,19 +1,18 @@
 # Kepler Bonus survey
 
-A transit search of the Kepler Bonus (KBonus) background-source light curves, the statistical validation of its candidates, and KeplerX, the pipeline of its third campaign.
+Between September and November 2026 I searched the Kepler Bonus (KBonus) background-source light curves for transiting planets in two campaigns, and statistically validated ten new exoplanets among their candidates. This repository holds both surveys, the validation records, and KeplerX, the pipeline of my third campaign.
 
 Write-up: [Finding and validating 10 new exoplanets in the Kepler Bonus archival light curves](https://adambetka.com/kepler-bonus-survey/) (Adam Betka, November 2026).
 
 ## Summary
 
-KBonus ([Martínez-Palomera et al. 2023](https://arxiv.org/abs/2310.17733)) provides PSF photometry of 406,547 Gaia DR3 background sources that fell on the pixels Kepler downloaded around its targets in 2009–2013, most of them at G = 16–18. Two campaigns are complete:
+KBonus ([Martínez-Palomera et al. 2023](https://arxiv.org/abs/2310.17733)) provides PSF photometry of 406,547 Gaia DR3 background sources that fell on the pixels Kepler downloaded around its targets in 2009–2013, most of them at G = 16–18.
 
-- **v1**, a search of all 406,547 sources, produced 99,505 proposals and 3,447 Bonus Objects of Interest (BOIs).
-- **v2**, a search of 57,889 M and K dwarfs in crowding-corrected SAP flux, produced 663 BOIs.
+My first campaign (v1) searched all 406,547 sources. It produced 99,505 proposals, and 3,447 of them became Bonus Objects of Interest (BOIs). The second (v2) searched 57,889 M and K dwarfs in crowding-corrected SAP flux and produced 663 BOIs. A BOI should be counted as something a little below a DR25 planet candidate, while already being stronger than a TOI.
 
-Ten planets are statistically validated with a Kepler adaptation of TRICERATOPS. Six are validated on target and four by multiplicity. Seven come from v1 and three from v2. None matches a known planet, KOI, TCE or TOI.
+I validated ten planets statistically with a Kepler adaptation of TRICERATOPS, six on their target star and four by multiplicity. Seven come from v1 and three from v2, and none matches a known planet, KOI, TCE or TOI.
 
-The third campaign (v3) runs on KeplerX. Its detection and vetting are calibrated on 23,127 injection, known-planet and false-positive cases built from real KBonus light curves, with a sealed holdout.
+The third campaign (v3) runs on KeplerX. I calibrate its detection and vetting on 23,127 injected, known-planet and false-positive cases that I built from real KBonus light curves, and I keep half of them as a sealed holdout.
 
 ## KeplerX
 
@@ -38,10 +37,11 @@ It couldn't have been built without the existence of decades of institutional kn
 
 ## Data
 
-- **Sources:** 406,547 KBonus background sources, identified by Gaia DR3 `source_id` ([MAST HLSP `kbonus-bkg`](https://archive.stsci.edu/hlsp/kbonus-bkg); extraction by linearized field deblending, [Hedges et al. 2021](https://arxiv.org/abs/2106.08411)).
-- **PSF Flat:** KBonus's flattened PSF light curve. It exists for 250,923 sources.
-- **SAP:** the stitched SAP flux exists for all sources. 155,624 sources have SAP only, with a median G of 17.9 and a median of 4 quarters.
-- **BOI identifiers** read `BOI-<Gaia DR3 source_id>-<signal>`, following the KBonus team's nomenclature.
+KBonus extracts its light curves by linearized field deblending ([Hedges et al. 2021](https://arxiv.org/abs/2106.08411)) and publishes them as the MAST high-level science product [`kbonus-bkg`](https://archive.stsci.edu/hlsp/kbonus-bkg). I identify every source by its Gaia DR3 `source_id`.
+
+Two kinds of photometry matter here. PSF Flat, KBonus's flattened PSF light curve, exists for 250,923 sources. The stitched SAP flux exists for all of them, and 155,624 sources have SAP only, with a median G of 17.9 and a median of 4 quarters.
+
+I name candidates `BOI-<Gaia DR3 source_id>-<signal>`, following the KBonus team's nomenclature.
 
 ## Campaigns
 
@@ -52,31 +52,29 @@ It couldn't have been built without the existence of decades of institutional kn
 | Detector | event-seeded deterministic search in Rust (BLS-like periodic lane, single-event lane) plus a shallow BLS detector | shallow-BLS lineage with local-noise and coherence ranking | KeplerX Detector: TRASHDUMP's iterative matched-filter search, compiled |
 | Periods | 0.2 d to min(1,000 d, baseline/2); calibrated core 0.5–100 d | 0.5–30 d, plus a 30–100 d long-period band | 0.5–500 d, ≥ 3 transits, MES ≥ 7.1 |
 | Vetting | five ordered gates: shape, orbital, instrument, localization, contamination | the same gates | Vetter metrics, a scale-free vetting score, a binary gate and pixel-level localization (INCInERATOr) |
-| Outcome | 99,505 proposals: 60,858 held, 35,200 dismissed, 3,447 BOI (3,427 groups on 2,907 sources); main-transit lane 147 groups on 116 sources | 56,786 searched, 17,940 proposals, 663 BOIs on 473 sources | not yet run |
+| Outcome | 99,505 proposals: 60,858 held, 35,200 dismissed, 3,447 BOI (3,427 groups on 2,907 sources); main-transit lane 147 groups on 116 sources | 56,786 searched, 17,940 proposals, 663 BOIs on 473 sources | not started |
 
-- **v1:** its configuration and code were frozen and hash-bound before launch. Every proposal's outcome, with stage and reason, is in [`results/kbonus-20261010/`](results/kbonus-20261010/). The 125-BOI report of October 2026 is a selection from these BOIs.
-- **v2:** the 6,239 hosts on which a 1,000 ppm transit cannot reach white-noise S/N 7.1 were searched last, in a separate run.
+Before launching v1 I froze its configuration and code and bound them by hash. [`results/kbonus-20261010/`](results/kbonus-20261010/) records the outcome of every proposal, with its stage and reason, and the 125 BOIs of my October 2026 report are a selection from these.
+
+In v2 I first searched the 51,650 hosts on which a 1,000 ppm transit can reach white-noise S/N 7.1, then the remaining 6,239 in a separate run.
 
 Method and records: [`docs/survey-method.md`](docs/survey-method.md), [`docs/survey-results.md`](docs/survey-results.md), [`docs/mk-survey.md`](docs/mk-survey.md), [`docs/keplerX.md`](docs/keplerX.md).
 
 ## Statistical validation
 
-Candidates are validated with TRICERATOPS ([Giacalone et al. 2021](https://arxiv.org/abs/2002.00691)), pinned at `d20875c`.
+I validate candidates with TRICERATOPS ([Giacalone et al. 2021](https://arxiv.org/abs/2002.00691)) at commit `d20875c`. The protocol I adopted, `TRICERATOPS_KEPLER_V3` ([`docs/triceratops-v3.md`](docs/triceratops-v3.md)), replaces its scenario likelihood with a joint quarter-response likelihood.
 
-The adopted protocol, `TRICERATOPS_KEPLER_V3` ([`docs/triceratops-v3.md`](docs/triceratops-v3.md)), replaces the scenario likelihood with a joint quarter-response likelihood. Kepler's quarterly roll changes each star's share of a KBonus aperture by a median factor of three (up to 21) across BOI scenes, so V3 makes four changes to the inputs:
+Kepler's quarterly roll changes each star's share of a KBonus aperture by a median factor of three, and up to 21, across BOI scenes. V3 therefore scores every cadence with its own quarter's flux shares, which it computes from the calibrated Kepler PRF at Gaia DR3 positions. It uses a quarter only if the modelled response reproduces the observed SAP flux within 20%, scales the noise quarter by quarter by the robust out-of-transit scatter and the red-noise factor, and integrates each model over the exposure of that case.
 
-- It scores each cadence with that quarter's flux shares, computed from the calibrated Kepler PRF at Gaia DR3 positions.
-- It uses a quarter only if its modelled response reproduces the observed SAP flux within 20%.
-- It scales the noise per quarter by the robust out-of-transit scatter and the red-noise factor.
-- It integrates each model over the exposure for that case.
+A planet passes when:
 
-**Admission criteria:**
-- **Probabilities:** mean FPP < 1.5% and mean NFPP < 0.1% over 20 repeats. A case stops early if both of its first two repeats give FPP ≥ 10% or NFPP ≥ 1%.
-- **Host:** RUWE ≤ 1.4 and no Gaia source within 1.5″.
-- **Signal:** transit S/N ≥ 15, radius < 8 R⊕ (larger objects are Possible Planets), and no phase-0.5 secondary at S/N ≥ 3.
-- **Multiplicity:** a signal in a multi-candidate system may pass with the multiplicity boost FPP′ = FPP / (FPP + b(1 − FPP)), b = 5.5. This also requires S/N > 10, P > 1.6 d, R < 9 R⊕ and Hill stability ([Lissauer et al. 2014](https://arxiv.org/abs/1402.6352); [Rowe et al. 2014](https://arxiv.org/abs/1402.6534)).
-- **Earlier protocol:** the first three planets were validated under protocol V1, which has the same FPP, NFPP and RUWE limits.
-- **Stellar parameters:** taken from Gaia DR3 FLAME or the TIC, with an isoclassify fit where neither exists.
+- its mean FPP is below 1.5% and its mean NFPP below 0.1% over 20 repeats, and a case stops early if both of its first two repeats give FPP ≥ 10% or NFPP ≥ 1%;
+- its host has RUWE ≤ 1.4 and no Gaia source within 1.5″;
+- its transit reaches S/N 15, its radius stays below 8 R⊕, and no secondary at phase 0.5 reaches S/N 3. Larger objects count as Possible Planets.
+
+A signal in a system with several candidates may also pass with the multiplicity boost FPP′ = FPP / (FPP + b(1 − FPP)), b = 5.5, if it has S/N > 10, P > 1.6 d, R < 9 R⊕ and a Hill-stable system ([Lissauer et al. 2014](https://arxiv.org/abs/1402.6352); [Rowe et al. 2014](https://arxiv.org/abs/1402.6534)).
+
+I validated the first three planets under the earlier protocol V1, with the same FPP, NFPP and RUWE limits. Stellar parameters come from Gaia DR3 FLAME or the TIC, and from an isoclassify fit where neither has them.
 
 Protocol: [`docs/post-boi-protocol.md`](docs/post-boi-protocol.md). Records: [`docs/boi-validation.md`](docs/boi-validation.md), [`docs/mk-statistical-validation.md`](docs/mk-statistical-validation.md), [`results/boi-validation/`](results/boi-validation/).
 
@@ -95,34 +93,27 @@ Protocol: [`docs/post-boi-protocol.md`](docs/post-boi-protocol.md). Records: [`d
 | KIC 6267058, 16.74 d | 2104058096963805696 | 16.74 | 2.82 | 2.32% → 0.43% | ~1e-6% | V3 | multiplicity | v2 |
 | KIC 6267058, 29.31 d | 2104058096963805696 | 29.31 | 4.25 | 2.57% → 0.48% | ~1e-6% | V3 | multiplicity | v2 |
 
-- **Columns:** FPP and NFPP are means over the repeats. An arrow gives the value before and after the multiplicity boost. Radii are transit-fit or TRICERATOPS planet-scenario medians.
-- **Host stars:** for the four planets validated by multiplicity, the host within the aperture is not determined.
-- **Scope:** these are conditional statistical validations under the declared scenario models, not mass measurements.
+FPP and NFPP are means over the repeats, and an arrow gives the value before and after the multiplicity boost. Radii are medians of the transit fit or of the TRICERATOPS planet scenario. These are conditional statistical validations under the declared scenario models, not mass measurements.
 
 ## Calibration, completeness and reliability
 
-Completeness and reliability are reported following Kepler DR25 ([Thompson et al. 2018](https://arxiv.org/abs/1710.06758); [Christiansen et al. 2020](https://arxiv.org/abs/2010.04796)).
+I report completeness and reliability the way Kepler DR25 does ([Thompson et al. 2018](https://arxiv.org/abs/1710.06758); [Christiansen et al. 2020](https://arxiv.org/abs/2010.04796)).
 
 ### v1 and v2
-Both campaigns passed development recovery checks, but neither has a measured population completeness or reliability. Their BOI counts are discoveries, not occurrence rates.
 
-- **v1, development:**
-  - known planets at 0.5–100 d: 542 of 687 recovered;
-  - known planets above 100 d: 10 of 47 recovered at the exact period;
-  - multi-planet hosts: 205 of 331 recovered.
-- **v1, release controls:** frozen but never scored. They hold 5,000 periodic, 1,000 sparse and 1,000 TTV injections, plus 5,000 ordinary sources and 500 KOI planets and 500 KOI false positives ([`docs/survey-method.md`](docs/survey-method.md)).
-- **v2, development:** the adopted design recovered 33 of 200 planets in a frozen 302-case cohort of injected and real planets, catalogue false positives, eclipsing binaries, instrumental, inverted and scrambled curves. The 10,000-case gate was deferred ([`docs/dwarf-programme.md`](docs/dwarf-programme.md)).
+Both campaigns passed development recovery checks, but I have not measured the population completeness or reliability of either, so their BOI counts are discoveries, not occurrence rates.
+
+In development, v1 recovered 542 of 687 known planets at 0.5–100 d, 10 of 47 above 100 d at their exact period, and 205 of 331 multi-planet hosts. I froze its release controls but never scored them: 5,000 periodic, 1,000 sparse and 1,000 TTV injections, 5,000 ordinary sources, 500 KOI planets and 500 KOI false positives ([`docs/survey-method.md`](docs/survey-method.md)).
+
+The design I adopted for v2 recovered 33 of 200 planets in a frozen 302-case cohort of injected and real planets, catalogue false positives, eclipsing binaries, and instrumental, inverted and scrambled curves. I deferred its 10,000-case gate ([`docs/dwarf-programme.md`](docs/dwarf-programme.md)).
 
 ### v3 calibration sample
-KeplerX is calibrated on a sample of 23,127 cases built from real KBonus PSF Flat light curves ([`docs/keplerX-calibration-sample.md`](docs/keplerX-calibration-sample.md)).
 
-**Injected planets:** 10,045. Each is passed through an emulator of KBonus's flattening, which reproduces the surviving transit depth within 0.3% on 613 confirmed planets, and diluted by the star's share of the aperture. 3,841 have information S/N ≥ 7.1 at 0.5–200 d.
+I calibrate KeplerX on 23,127 cases that I built from real KBonus PSF Flat light curves ([`docs/keplerX-calibration-sample.md`](docs/keplerX-calibration-sample.md)).
 
-**Known planets:** 1,499 confirmed Kepler planets on 999 hosts.
+10,045 of them are injected planets. I pass each through an emulator of KBonus's flattening, which reproduces the surviving transit depth within 0.3% on 613 confirmed planets, and dilute it by the star's share of the aperture. 3,841 of them reach information S/N 7.1 at 0.5–200 d. Another 1,499 are confirmed Kepler planets on 999 hosts, and the rest are negatives:
 
-**Negatives:**
-
-| Kind | Cases |
+| Negatives | Cases |
 | --- | ---: |
 | uninjected lane hosts | 5,709 |
 | real leakage from Kepler targets: 700 EB, 600 KOI false positive, 200 KOI planet | 1,500 |
@@ -132,7 +123,7 @@ KeplerX is calibrated on a sample of 23,127 cases built from real KBonus PSF Fla
 | synthetic eclipsing binaries | 600 |
 | real artifact curves, plus 2,191 artifact copies | 600 |
 
-**Holdout:** the sample is split by target pixel file into development (11,667) and holdout (11,460). The holdout is sealed until the pipeline is accepted. All numbers below are development data, from the runs of 2–3 November 2026; the full development-half study begun on 5 November is incomplete (148 of 11,667 cases).
+I split the sample by target pixel file into a development half (11,667) and a holdout half (11,460), and the holdout stays sealed until I accept the pipeline. All numbers below come from the development half, in the runs of 2–3 November 2026. The full development-half study I began on 5 November is incomplete (148 of 11,667 cases).
 
 ### v3 results on development data
 
@@ -145,14 +136,13 @@ KeplerX is calibrated on a sample of 23,127 cases built from real KBonus PSF Fla
 | Confirmed planets on unseen curves found at their period | 589 of 631 |
 | ... of which vetting keeps | 98.0% |
 
-- **Calibration targets:** 50% completeness at S/N 8.5 and 90% at S/N 12, after vetting.
-- **Binary gate:** it removes 36.5% of the eclipsing binaries and 38.2% of the KOI false positives that survive the vetting score. It dismisses 0 of 580 injected planets and 1 of 583 confirmed planets.
-- **SAP lane:** together with PSF Flat it keeps 26% more injected planets, but its own vetting is still being fitted (`KeplerX/TODO.md`).
+My targets are 50% completeness at S/N 8.5 and 90% at S/N 12 after vetting. The binary gate removes 36.5% of the eclipsing binaries and 38.2% of the KOI false positives that survive the vetting score, and dismisses 0 of 580 injected planets and 1 of 583 confirmed ones. Together with PSF Flat, the SAP lane keeps 26% more injected planets, but I am still fitting its own vetting (`KeplerX/TODO.md`).
 
 ## Reproducibility
 
-- **Survey runs:** every run binds its code, configuration and inputs by SHA-256 and writes receipts. Frozen bindings, catalogues and the full v1 outcome ledger are in [`results/`](results/). The detailed evidence (457,159 files, 181 GB) is preserved off-repository.
-- **KeplerX components:** each keeps a pinned, unmodified upstream copy next to its adapter and engine. These are TRASHDUMP and RECYCLEBin at `5ce20ac`, INCInERATOr at `6cbc239` and dynesty 3.1.0, pinned file by file in `KeplerX/upstream.json`. The compiled C and Metal engines are accepted only when they reproduce the upstream output. The Detector runs about 100× faster than the original code with identical candidates.
+Every run binds its code, configuration and inputs by SHA-256 and writes receipts. [`results/`](results/) holds the frozen bindings, the catalogues and the full v1 outcome ledger, and I keep the detailed evidence (457,159 files, 181 GB) on my own discs.
+
+Each KeplerX component keeps a pinned, unmodified copy of its upstream code next to its adapter and engine: TRASHDUMP and RECYCLEBin at `5ce20ac`, INCInERATOr at `6cbc239` and dynesty 3.1.0, pinned file by file in `KeplerX/upstream.json`. I accept the compiled C and Metal engines only when they reproduce the upstream output. The Detector runs about 100 times faster than the original code, with identical candidates.
 
 ```bash
 bash KeplerX/run.sh setup     # locked Python 3.11 environment (uv)
@@ -165,9 +155,7 @@ bash KeplerX/run.sh localize PREPARED DETECTIONS VETTING REQUEST.json OUTPUT
 bash KeplerX/run.sh batch MANIFEST.jsonl OUTPUT --workers 1
 ```
 
-- **Environment:** the GPU screen uses Metal on Apple silicon. Set `KEPLERX_GPU=0` to run on the CPU.
-- **Inputs:** the calibration sample and survey benchmarks are not in git, and the light curves come from MAST.
-- **Output:** each command requires a fresh output directory.
+The GPU screen uses Metal on Apple silicon; set `KEPLERX_GPU=0` to run on the CPU. The calibration sample and the survey benchmarks are not in git, the light curves come from MAST, and each command needs a fresh output directory.
 
 ## Repository
 
@@ -183,10 +171,10 @@ bash KeplerX/run.sh batch MANIFEST.jsonl OUTPUT --workers 1
 
 ## Limitations
 
-- **Completeness:** v1 and v2 completeness and reliability are not measured. The KeplerX numbers come from development data until the holdout is run.
-- **Shallow detector:** it found 2,449 of the v1 BOI proposals and KIC 10528996 b and c, but has no controls.
-- **Validation:** it is conditional on the TRICERATOPS scenario set and on the stellar parameters. The global planet/non-planet probability and the instrumental false-alarm probability are not estimated.
-- **Hosts:** for the four planets validated by multiplicity, the host within the aperture is not determined.
+- I have not measured completeness or reliability for v1 and v2, and the KeplerX numbers come from development data until I run the holdout.
+- The shallow detector found 2,449 of the v1 BOI proposals and KIC 10528996 b and c, but it has no controls.
+- The validations depend on the TRICERATOPS scenario set and on the stellar parameters. I have not estimated the global planet/non-planet probability or the instrumental false-alarm probability.
+- I have not yet determined which star in the aperture hosts the four planets I validated by multiplicity.
 
 ## Citation
 
