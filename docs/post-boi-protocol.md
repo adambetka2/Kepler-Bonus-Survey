@@ -3,9 +3,11 @@
 `TRICERATOPS_KEPLER_V3`, local implementation from October 21, 2026. V3 retains
 quarter responses in one joint likelihood. Its KBonus preparation, known-object
 calibration and ephemeris rule of October 25 are in
-[quarter likelihood](quarter-likelihood.md). Production adoption requires a
-threshold calibration at Kepler long cadence; until then a V3 numerical pass is
-not a statistical validation.
+[quarter likelihood](quarter-likelihood.md). Adam adopted V3 for statistical
+validation on October 25, 2026
+([adoption record](../results/boi-validation/v3-adoption-20261025.json)), and on
+October 27 accepted that a pass of this protocol is a validated planet. Before
+October 25 a V3 numerical pass was not a statistical validation.
 Use one pipeline for survey and M/K BOIs. Historical V1/V2 campaigns remain
 immutable and run only from their own frozen copies. Do not relabel their
 results or rerun accepted studies.

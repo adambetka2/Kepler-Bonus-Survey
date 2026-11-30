@@ -15,6 +15,27 @@ Ten planets are statistically validated with a Kepler adaptation of TRICERATOPS.
 
 The third campaign (v3) runs on KeplerX. Its detection and vetting are calibrated on 23,127 injection, known-planet and false-positive cases built from real KBonus light curves, with a sealed holdout.
 
+## KeplerX
+
+KeplerX is a modern toolset for discovering exoplanets.
+
+It couldn't have been built without the existence of decades of institutional knowledge of astronomy, papers and toolings prepared by the amazing authors:
+
+- [TRASHDUMP and RECYCLEBin](https://github.com/robertfwilson/trashdump) — Robert F. Wilson
+- [INCInERATOr](https://github.com/juliemoqs/incinerator) — Julie Moquin, Robert F. Wilson, Jorge Martínez-Palomera and Christina Hedges
+- [TRICERATOPS](https://github.com/stevengiacalone/triceratops) — Steven Giacalone
+- [batman](https://github.com/lkreidberg/batman) — Laura Kreidberg
+- [dynesty](https://github.com/joshspeagle/dynesty) — Joshua S. Speagle and Sergey E. Koposov
+- [juliet](https://github.com/nespinoza/juliet) — Néstor Espinoza
+- [PyTransit](https://github.com/hpparvi/PyTransit) — Hannu Parviainen
+- [wotan](https://github.com/hippke/wotan) — Michael Hippke
+- [lkprf](https://github.com/lightkurve/lkprf) — Christina Hedges and the TESS Science Support Center
+- [lamatrix](https://github.com/christinahedges/lamatrix) — Christina Hedges
+- [Lightkurve](https://github.com/lightkurve/lightkurve) — Geert Barentsen and the Lightkurve Collaboration
+- [Kepler Bonus (KBonus) light curves](https://archive.stsci.edu/hlsp/kbonus-bkg) — Jorge Martínez-Palomera, Christina Hedges and Jessie Dotson
+- [Mean dwarf stellar color and effective temperature sequence](https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt) — Eric Mamajek (Pecaut & Mamajek 2013)
+- [Astropy](https://www.astropy.org) and [astroquery](https://github.com/astropy/astroquery) — the Astropy and astroquery developers
+
 ## Data
 
 - **Sources:** 406,547 KBonus background sources, identified by Gaia DR3 `source_id` ([MAST HLSP `kbonus-bkg`](https://archive.stsci.edu/hlsp/kbonus-bkg); extraction by linearized field deblending, [Hedges et al. 2021](https://arxiv.org/abs/2106.08411)).
@@ -80,6 +101,8 @@ Protocol: [`docs/post-boi-protocol.md`](docs/post-boi-protocol.md). Records: [`d
 
 ## Calibration, completeness and reliability
 
+Completeness and reliability are reported following Kepler DR25 ([Thompson et al. 2018](https://arxiv.org/abs/1710.06758); [Christiansen et al. 2020](https://arxiv.org/abs/2010.04796)).
+
 ### v1 and v2
 Both campaigns passed development recovery checks, but neither has a measured population completeness or reliability. Their BOI counts are discoveries, not occurrence rates.
 
@@ -109,7 +132,7 @@ KeplerX is calibrated on a sample of 23,127 cases built from real KBonus PSF Fla
 | synthetic eclipsing binaries | 600 |
 | real artifact curves, plus 2,191 artifact copies | 600 |
 
-**Holdout:** the sample is split by target pixel file into development (11,667) and holdout (11,460). The holdout is sealed until the pipeline is accepted. All numbers below are development data.
+**Holdout:** the sample is split by target pixel file into development (11,667) and holdout (11,460). The holdout is sealed until the pipeline is accepted. All numbers below are development data, from the runs of 2–3 November 2026; the full development-half study begun on 5 November is incomplete (148 of 11,667 cases).
 
 ### v3 results on development data
 
@@ -164,27 +187,6 @@ bash KeplerX/run.sh batch MANIFEST.jsonl OUTPUT --workers 1
 - **Shallow detector:** it found 2,449 of the v1 BOI proposals and KIC 10528996 b and c, but has no controls.
 - **Validation:** it is conditional on the TRICERATOPS scenario set and on the stellar parameters. The global planet/non-planet probability and the instrumental false-alarm probability are not estimated.
 - **Hosts:** for the four planets validated by multiplicity, the host within the aperture is not determined.
-
-## Acknowledgements
-
-This work would not have been possible without decades of institutional knowledge, papers and tools in astronomy, and in particular:
-
-- [TRASHDUMP and RECYCLEBin](https://github.com/robertfwilson/trashdump) — Robert F. Wilson
-- [INCInERATOr](https://github.com/juliemoqs/incinerator) — Julie Moquin, Robert F. Wilson, Jorge Martínez-Palomera and Christina Hedges
-- [TRICERATOPS](https://github.com/stevengiacalone/triceratops) — Steven Giacalone
-- [batman](https://github.com/lkreidberg/batman) — Laura Kreidberg
-- [dynesty](https://github.com/joshspeagle/dynesty) — Joshua S. Speagle and Sergey E. Koposov
-- [juliet](https://github.com/nespinoza/juliet) — Néstor Espinoza
-- [PyTransit](https://github.com/hpparvi/PyTransit) — Hannu Parviainen
-- [wotan](https://github.com/hippke/wotan) — Michael Hippke
-- [lkprf](https://github.com/lightkurve/lkprf) — Christina Hedges and the TESS Science Support Center
-- [lamatrix](https://github.com/christinahedges/lamatrix) — Christina Hedges
-- [Lightkurve](https://github.com/lightkurve/lightkurve) — Geert Barentsen and the Lightkurve Collaboration
-- [Kepler Bonus (KBonus) light curves](https://archive.stsci.edu/hlsp/kbonus-bkg) — Jorge Martínez-Palomera, Christina Hedges and Jessie Dotson
-- [Mean dwarf stellar color and effective temperature sequence](https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt) — Eric Mamajek (Pecaut & Mamajek 2013)
-- [Astropy](https://www.astropy.org) and [astroquery](https://github.com/astropy/astroquery) — the Astropy and astroquery developers
-
-Completeness and reliability are reported following Kepler DR25 ([Thompson et al. 2018](https://arxiv.org/abs/1710.06758); [Christiansen et al. 2020](https://arxiv.org/abs/2010.04796)).
 
 ## Citation
 

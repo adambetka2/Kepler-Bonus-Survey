@@ -6,6 +6,14 @@ background light curves as the data allow. It comes before detector and
 vetting calibration, whose targets are 35% detection and 96% vetting
 completeness on real planetary transits (`KeplerX/todo.md`).
 
+**Status (30 November 2026).** The full development-half study begun on
+5 November (`KeplerX/results/calibration-studies/2026-11-05-development-half/`)
+is incomplete: 148 of its 11,667 cases have run. The completeness and
+reliability figures quoted in the README come from the development runs of
+2–3 November ([detection at the information limit](keplerX-2026-11-02-detection-at-the-information-limit.md),
+[SAP and PSF lanes](keplerX-2026-11-03-sap-and-psf-lanes.md)). The holdout
+remains unrun.
+
 **Revision 2 (31 October 2026).** Adam asked for the existing sample to be
 made realistic in place, not replaced. Kept from the first build:
 
@@ -633,14 +641,16 @@ frequent signal leaves after the smoother.
 - **Known planets:** KBonus light curves of 999 confirmed Kepler planet
   hosts (1,499 planets); hard systems favoured; KOI candidates listed as
   known.
-- **Validated BOIs:** the 11 internally validated planets on 7 lane sources,
-  with ephemerides re-measured on PSF Flat.
+- **Validated planets:** 11 planets on 7 lane sources, with ephemerides
+  re-measured on PSF Flat: the ten newly validated planets of
+  [BOI validation](boi-validation.md) and Kepler-565 b, a previously validated
+  planet the survey recovered.
 
 Each real planet is judged on its own depth in its KBonus curve: the
 baseline around its catalogue ephemeris less the mean of its transit centre.
 That depth is a median 0.92 of the catalogue depth; the expected MES is then
 computed as for injected planets. 1,375 of the 1,460 known planets in the
-search range are detectable that way, as are all 11 validated BOI planets.
+search range are detectable that way, as are all 11 validated planets.
 
 ### Negatives
 
@@ -1098,7 +1108,7 @@ host keeps 0.973 of its share, the lowest tenth 0.90 or less.
 - **Occurrence:** SAG13 is extrapolated to giants, M dwarfs and periods
   beyond Kepler's reach. The occurrence-integrated completeness depends on
   it; the efficiency curve and the fitted C(S/N, P, R, class) do not.
-- **Real planets** are on bright Kepler targets, except the 11 validated BOIs.
+- **Real planets** are on bright Kepler targets, except the 11 validated planets on lane sources.
 - **Artifacts:** sensitivity-drop recovery is assumed; rolling band shared
   within one TPF is not modelled; field excursions are about a quarter
   stronger, and the Q2 comb a third weaker, than the census excess per hit
