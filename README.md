@@ -188,7 +188,7 @@ Completeness and reliability are reported following Kepler DR25 ([Thompson et al
 
 ## Citation
 
-> Betka, A. 2026, *Finding and validating 10 new exoplanets in the Kepler Bonus archival light curves*, https://adambetka.com/kepler-bonus-survey/, code: https://github.com/adambetka2/kepler-bonus-survey
+> Betka, A. 2026, *Finding and validating 10 new exoplanets in the Kepler Bonus archival light curves*, https://adambetka.com/kepler-bonus-survey/, code: https://github.com/adambetka2/Kepler-Bonus-Survey
 
 ## License
 
