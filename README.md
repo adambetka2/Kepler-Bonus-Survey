@@ -171,9 +171,7 @@ The GPU screen uses Metal on Apple silicon; set `KEPLERX_GPU=0` to run on the CP
 
 ## Limitations
 
-- I have not measured completeness or reliability for v1 and v2, and the KeplerX numbers come from development data until I run the holdout.
 - The v1 shallow detector has no controls, and many of its 2,438 BOIs* are false positives. KIC 10528996 b and c come from it.
-- The validations depend on the TRICERATOPS scenario set and on the stellar parameters. I have not estimated the global planet/non-planet probability or the instrumental false-alarm probability.
 - I have not yet determined which star in the aperture hosts the four planets I validated by multiplicity.
 
 ## Citation
