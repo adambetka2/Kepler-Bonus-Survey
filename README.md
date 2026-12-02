@@ -56,7 +56,7 @@ I name candidates `BOI-<Gaia DR3 source_id>-<signal>`, following the KBonus team
 
 Before launching v1 I froze its configuration and code and bound them by hash. [`results/kbonus-20261010/`](results/kbonus-20261010/) records the outcome of every proposal, with its stage and reason. My October 2026 report is a selection of 125 of them: 118 BOIs and 7 BOIs*.
 
-In v2 I first searched the 51,650 hosts on which a 1,000 ppm transit can reach white-noise S/N 7.1, then the remaining 6,239 in a separate run.
+In v2 I first searched the 51,650 hosts on which a 1,000 ppm transit can reach white-noise S/N 7.1, then the remaining 6,239 in a separate run. The [v2 SAP proposal catalogue](results/mk-sap-proposals-20261019.csv) lists every signal with its ephemeris and vetting outcome, including 13,232 held and 4,045 dismissed proposals.
 
 Method and records: [`docs/survey-method.md`](docs/survey-method.md), [`docs/survey-results.md`](docs/survey-results.md), [`docs/mk-survey.md`](docs/mk-survey.md), [`docs/keplerX.md`](docs/keplerX.md).
 
